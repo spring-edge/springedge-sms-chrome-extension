@@ -1,0 +1,36 @@
+/* Toolbar popup. Chrome sizes the popup to the content (max 800 x 600), so no min-height: it left a blank gap. */
+body { width: 400px; }
+body.window { width: auto; max-width: 480px; margin: 0 auto; }
+.top { padding: 8px 12px; }
+.top strong { font-size: 14px; }
+.pad { padding: 0 14px 12px; }
+.pad > label:first-child { margin-top: 10px; }
+button.icon { padding: 4px 8px; line-height: 1; }
+.inline { display: flex; gap: 6px; }
+.inline select { flex: 1; min-width: 0; }
+.tabs { display: flex; border-bottom: 1px solid var(--line); background: #fff; }
+.tablist { display: flex; flex: 2; }
+.tabs button { flex: 1; border: 0; border-radius: 0; padding: 9px 6px; background: #fff; border-bottom: 2px solid transparent; color: var(--muted); }
+.tabs button[aria-selected=true] { border-bottom-color: var(--brand); font-weight: 600; color: var(--brand); }
+.spread { justify-content: space-between; }
+label { margin: 8px 0 3px; }
+.var-row label { font-weight: normal; margin: 8px 0 2px; color: var(--muted); }
+#to { min-height: 0; resize: none; overflow-y: auto; max-height: 120px; }
+.hint { color: var(--muted); font-size: 12px; margin: 4px 0 0; }
+#preview-wrap .box { margin-top: 2px; }
+#meta { margin: 4px 0 0; }
+.notice { margin-top: 10px; }
+.sendrow { margin-top: 10px; }
+.sendrow #sendbtn { min-width: 120px; }
+.welcome h2 { margin: 12px 0 4px; font-size: 15px; }
+.welcome p { margin: 0 0 8px; color: var(--muted); }
+.welcome ol { margin: 0 0 12px; padding-left: 20px; }
+.welcome li { margin: 4px 0; }
+button.wide { width: 100%; }
+.hist { list-style: none; margin: 0; padding: 0; }
+.hist li { border-bottom: 1px solid var(--line); padding: 8px 0; }
+.hist li:last-child { border-bottom: 0; }
+.hist .line1 { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.hist .text { color: var(--muted); font-size: 12px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#histmsg:empty { display: none; }
+.box { padding: 8px 10px; }

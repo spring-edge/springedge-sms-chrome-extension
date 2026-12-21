@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SpringEdge SMS</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header class="top">
+  <img src="icons/icon-32.png" alt="" width="22" height="22">
+  <strong>SpringEdge SMS</strong>
+  <span class="spacer"></span>
+  <span id="credits" class="pill" title="SMS credits left">…</span>
+  <button id="settings" class="icon" title="Settings" aria-label="Settings">⚙</button>
+</header>
+
+<nav class="tabs">
+  <div class="tablist" role="tablist">
+    <button role="tab" id="tab-send" aria-selected="true" aria-controls="send">Send</button>
+    <button role="tab" id="tab-history" aria-selected="false" aria-controls="history">Sent messages</button>
+  </div>
+  <button id="tab-bulk" title="Send to a list from a CSV file, in a new tab">Bulk send ↗</button>
+  <button id="tab-wa" title="Send WhatsApp templates, in a new tab">WhatsApp ↗</button>
+</nav>
+
+<section id="nokey" hidden class="pad welcome">
+  <h2>Welcome to SpringEdge SMS</h2>
+  <p>Connect your SpringEdge account once, then send DLT-approved SMS from here.</p>
+  <ol>
+    <li>Copy your API key from <a href="https://web.springedge.com" target="_blank" rel="noopener">web.springedge.com</a> (API Keys).</li>
+    <li>Paste it in Settings and press Save and test.</li>
+  </ol>
+  <button id="open-settings" class="primary wide">Connect account</button>
+</section>
+
+<section id="send" class="pad" role="tabpanel">
+  <label for="header">Sender header</label>
+  <div class="inline"><select id="header"></select><button id="reload" class="icon" title="Reload headers and templates from SpringEdge" aria-label="Reload">Reload</button></div>
+
+  <label for="template">Template</label>
+  <select id="template"></select>
+
+  <div id="vars"></div>
+
+  <label for="to">Mobile number</label>
+  <textarea id="to" rows="1" inputmode="tel" placeholder="98765 43210" autocomplete="off" spellcheck="false"></textarea>
+  <p class="hint">Up to 10 Indian mobile numbers, separated by commas or one per line.</p>
+
+  <div id="preview-wrap" hidden>
+    <label>Message</label>
+    <div id="preview" class="box"></div>
+    <p id="meta" class="muted"></p>
+  </div>
+
+  <label id="consent-wrap" class="check" hidden><input type="checkbox" id="consent"> These people agreed to receive promotional messages from us.</label>
+  <div id="notice" class="notice" hidden></div>
+
+  <div class="row sendrow"><button id="sendbtn" class="primary" disabled>Send SMS</button><span id="sending" class="muted"></span></div>
+</section>
+
+<section id="history" class="pad" role="tabpanel" hidden>
+  <div class="row spread"><button id="refresh">Update delivery status</button><button id="clearhist" class="link">Clear list</button></div>
+  <p id="histmsg" class="muted"></p>
+  <ul id="histlist" class="hist"></ul>
+</section>
+
+<script type="module" src="popup.js"></script>
+</body>
+</html>

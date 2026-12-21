@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SpringEdge WhatsApp</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="page">
+<header class="top">
+  <img src="icons/icon-32.png" alt="" width="22" height="22">
+  <strong>SpringEdge WhatsApp</strong>
+  <span class="spacer"></span>
+  <span id="conn" class="pill">…</span>
+</header>
+<main class="pad">
+  <section id="setup">
+    <h2>1. Your WhatsApp number</h2>
+    <p class="muted">Uses the API key saved in Settings (WhatsApp must be allowed on it). Find both IDs on web.springedge.com: WhatsApp &gt; Connections.</p>
+    <div class="row"><label for="pnid">Phone number ID</label><input id="pnid" autocomplete="off" spellcheck="false"></div>
+    <div class="row"><label for="waba">WABA ID</label><input id="waba" autocomplete="off" spellcheck="false"></div>
+    <div class="row"><button id="savewa" class="primary">Save and test</button><span id="setupmsg" class="muted"></span></div>
+  </section>
+
+  <section id="compose" hidden>
+    <h2>2. Template</h2>
+    <div class="row"><select id="tpl"></select><button id="reloadtpl">Reload templates</button></div>
+    <pre id="tpltext" class="box"></pre>
+    <p class="muted">Templates can be sent any time. Create and get them approved on web.springedge.com.</p>
+
+    <h2>3. Recipients</h2>
+    <div class="tabs-inline">
+      <label class="check"><input type="radio" name="mode" value="few" checked> Up to 10 numbers, same values</label>
+      <label class="check"><input type="radio" name="mode" value="csv"> CSV file, values per row</label>
+    </div>
+    <div id="few">
+      <div id="fields"></div>
+      <label for="to">Numbers</label>
+      <textarea id="to" rows="2" placeholder="98765 43210, +65 9123 4567" spellcheck="false"></textarea>
+      <p class="muted">Comma or one per line. Numbers outside India need +country code.</p>
+    </div>
+    <div id="csv" hidden>
+      <input type="file" id="csvfile" accept=".csv,text/csv">
+      <div id="mapping"></div>
+    </div>
+    <div id="check" class="notice" hidden></div>
+    <div class="row"><button id="send" class="primary" disabled>Send WhatsApp</button><button id="stop" hidden>Stop</button><span id="progress" class="muted"></span></div>
+    <table id="results" hidden><thead><tr><th>Number</th><th>Result</th><th>Status</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section id="hist" hidden>
+    <h2>Sent on WhatsApp</h2>
+    <div class="row"><button id="refresh">Update status</button><button id="clearhist" class="link">Clear list</button><span id="histmsg" class="muted"></span></div>
+    <table><thead><tr><th>Time</th><th>Number</th><th>Template</th><th>Status</th></tr></thead><tbody id="histbody"></tbody></table>
+  </section>
+</main>
+<script type="module" src="wa.js"></script>
+</body>
+</html>

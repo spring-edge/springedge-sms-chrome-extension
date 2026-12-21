@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "SpringEdge SMS",
+  "short_name": "SpringEdge",
+  "version": "1.1.0",
+  "description": "Send DLT-approved SMS and WhatsApp templates via SpringEdge: quick sends, bulk CSV sends with row checks, and delivery tracking.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SpringEdge SMS"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_page": "options.html",
+  "permissions": [
+    "storage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://web.springedge.com/*"
+  ],
+  "minimum_chrome_version": "116"
+}

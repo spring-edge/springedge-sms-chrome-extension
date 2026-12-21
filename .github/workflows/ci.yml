@@ -1,0 +1,32 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['18', '20', '22', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Tests (SpringEdge API stand-in, nothing is sent)
+        run: npm test
+      - name: Build the extension
+        if: matrix.node == '22'
+        run: |
+          npm run build
+          unzip -l dist/springedge-sms-*.zip
+          test -f dist/springedge-sms/manifest.json

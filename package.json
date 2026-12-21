@@ -1,0 +1,8 @@
+{
+  "name": "springedge-sms-chrome-extension",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test test/*.test.mjs", "build": "node scripts/build.mjs" },
+  "engines": { "node": ">=18" }
+}

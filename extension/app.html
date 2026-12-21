@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SpringEdge SMS: bulk send</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="page">
+<header class="top">
+  <img src="icons/icon-32.png" alt=""><h1>SpringEdge SMS <span class="sub">Bulk send</span></h1>
+  <span class="spacer"></span>
+  <span id="credits" class="pill">…</span>
+  <button id="settings">Settings</button>
+</header>
+
+<main class="wide">
+  <section id="nokey" class="card" hidden>
+    <p>Add your SpringEdge API key to start. You will find it on <a href="https://web.springedge.com" target="_blank" rel="noopener">web.springedge.com</a> under API Keys.</p>
+    <button id="open-settings" class="primary">Open settings</button>
+  </section>
+
+  <div id="steps">
+  <section class="card" id="step1">
+    <h2><span class="num">1</span> Choose the message</h2>
+    <div class="grid2">
+      <div><label for="header">Sender header</label>
+        <div class="inline"><select id="header"></select><button id="reload" title="Reload from SpringEdge" aria-label="Reload">Reload</button></div></div>
+      <div><label for="template">Approved template</label><select id="template"></select></div>
+    </div>
+    <div id="loadnotice" class="notice error" role="alert" hidden></div>
+    <div id="tpltext" class="box" hidden></div>
+  </section>
+
+  <section class="card" id="step2">
+    <h2><span class="num">2</span> Add your list</h2>
+    <p class="muted">A CSV file from Excel or Google Sheets with a header row, for example <code>Name,Mobile,Amount</code>. Or paste rows below.</p>
+    <div class="row">
+      <label class="filebtn">Choose CSV file<input type="file" id="file" accept=".csv,.txt,text/csv"></label>
+      <span id="filename" class="muted"></span>
+      <button id="sample" class="link">Download a sample CSV</button>
+    </div>
+    <label for="paste">Or paste rows (first line = column names)</label>
+    <textarea id="paste" placeholder="Name,Mobile&#10;Asha,9876543210&#10;Ravi,9811122233"></textarea>
+    <p id="listinfo" class="muted"></p>
+  </section>
+
+  <section class="card" id="step3" hidden>
+    <h2><span class="num">3</span> Match the columns</h2>
+    <div class="grid2">
+      <div><label for="phonecol">Mobile number column</label><select id="phonecol"></select></div>
+    </div>
+    <div id="varmap"></div>
+  </section>
+
+  <section class="card" id="step4" hidden>
+    <h2><span class="num">4</span> Check and send</h2>
+    <div id="summary" class="summary"></div>
+    <label id="consent-wrap" class="check" hidden><input type="checkbox" id="consent"> Everyone on this list agreed to receive promotional messages from us.</label>
+    <div id="notice" class="notice" hidden></div>
+    <div class="row">
+      <button id="sendbtn" class="primary" disabled>Send</button>
+      <button id="pausebtn" hidden>Pause</button>
+      <button id="stopbtn" hidden>Stop</button>
+      <button id="download" hidden>Download results (CSV)</button>
+      <button id="statusbtn" hidden>Update delivery status</button>
+    </div>
+    <div id="progress-wrap" hidden><progress id="progress" max="1" value="0"></progress><span id="progresstext" class="muted"></span></div>
+    <div class="tablewrap"><table id="table"><thead><tr><th>Row</th><th>Mobile</th><th>Message</th><th>Check / status</th></tr></thead><tbody></tbody></table></div>
+    <p id="more" class="muted"></p>
+  </section>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

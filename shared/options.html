@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SpringEdge SMS settings</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="options.css">
+</head>
+<body class="page">
+<header class="top">
+  <img src="icons/icon-32.png" alt="" width="28" height="28">
+  <h1>SpringEdge SMS <span class="sub">Settings</span></h1>
+  <span class="spacer"></span>
+  <span id="status" class="status off" role="status"><span class="dot"></span><span id="statustext">Not connected</span></span>
+</header>
+
+<main class="settings">
+  <section class="card">
+    <h2>Connect your SpringEdge account</h2>
+    <ol class="steps">
+      <li>Log in to <a href="https://web.springedge.com" target="_blank" rel="noopener">web.springedge.com</a> and open <b>API Keys</b>.</li>
+      <li>Copy your API key and paste it below.</li>
+      <li>Press <b>Save and test</b>. The key stays only in this browser on this computer.</li>
+    </ol>
+    <label for="key">API key</label>
+    <div class="keyrow">
+      <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your SpringEdge API key">
+      <button id="show" type="button" title="Show or hide the key">Show</button>
+    </div>
+    <div class="row">
+      <button id="save" class="primary">Save and test</button>
+      <button id="clear" type="button" class="link danger">Remove key</button>
+    </div>
+    <p id="msg" role="status"></p>
+  </section>
+
+  <section id="ready" class="card ready" hidden>
+    <h2>You are ready to send</h2>
+    <div class="howto">
+      <div>
+        <b>Quick send</b>
+        <p>Click the SpringEdge icon in the toolbar. If you do not see it, click the puzzle icon <span aria-hidden="true">🧩</span> and pin SpringEdge SMS.</p>
+      </div>
+      <div>
+        <b>Right-click a number</b>
+        <p>Select a mobile number on any page, right-click, and choose <i>Send SMS to … with SpringEdge</i>.</p>
+      </div>
+      <div>
+        <b>Bulk send</b>
+        <p>Send to a list from a CSV file or Google Sheets export.</p>
+        <button id="openbulk">Open bulk send</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Before you send</h2>
+    <ul class="checks">
+      <li>Your DLT entity, sender headers and templates must be approved and linked to your SpringEdge account. Only those approved templates can be sent.</li>
+      <li>Promotional headers can send only between 9 AM and 9 PM India time, and only to people who agreed to receive them.</li>
+      <li>No account yet? <a href="https://www.springedge.com/signup" target="_blank" rel="noopener">Sign up at springedge.com</a>.</li>
+    </ul>
+  </section>
+
+  <footer class="foot muted">
+    <a href="PRIVACY_URL" target="_blank" rel="noopener">Privacy policy</a>
+    <span>·</span>
+    <a href="https://www.springedge.com" target="_blank" rel="noopener">springedge.com</a>
+    <span>·</span>
+    <span id="version"></span>
+  </footer>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>
