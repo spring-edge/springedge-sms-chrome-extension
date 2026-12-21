@@ -13,7 +13,7 @@ Send DLT-approved SMS and WhatsApp templates from Chrome through your own [Sprin
 ## Features
 
 - **Quick send** from the toolbar popup: pick a sender header and an approved template, fill the blanks, send to up to 10 numbers. Credit balance on the toolbar icon.
-- **Right-click a phone number** on any page: "Send SMS to \"<number>\" with SpringEdge".
+- **Right-click a phone number** on any page: `Send SMS to "<number>" with SpringEdge`.
 - **Bulk send** in a browser tab: load a CSV or paste rows, map the phone column and each blank, check every row (invalid numbers, empty or too-long blanks, repeats, credits needed against your balance), then send with progress, pause and stop. Download the results as CSV.
 - **Sent messages** list with delivery status.
 - **WhatsApp (from 1.1.0):** approved WhatsApp templates with body values, header (text, or an image, video or PDF link) and button values; up to 10 numbers or a CSV; every row checked before sending; "Sent on WhatsApp" list with status.
