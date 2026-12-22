@@ -1,12 +1,12 @@
-# SpringEdge SMS for Chrome
+# SpringEdge Messaging for Chrome
 
-[![Tests](https://github.com/spring-edge/springedge-sms-chrome-extension/actions/workflows/ci.yml/badge.svg)](https://github.com/spring-edge/springedge-sms-chrome-extension/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/spring-edge/springedge-sms-chrome-extension)](https://github.com/spring-edge/springedge-sms-chrome-extension/releases/latest)
+[![Tests](https://github.com/spring-edge/springedge-chrome-extension/actions/workflows/ci.yml/badge.svg)](https://github.com/spring-edge/springedge-chrome-extension/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/spring-edge/springedge-chrome-extension)](https://github.com/spring-edge/springedge-chrome-extension/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Send DLT-approved SMS and WhatsApp templates from Chrome through your own [SpringEdge](https://www.springedge.com) account: a quick send from the toolbar, bulk sends from a CSV file, and delivery status for every message.
+**SMS and WhatsApp messaging from your browser**, through your [SpringEdge](https://www.springedge.com) account. Send DLT-approved SMS and WhatsApp templates from Chrome: a quick send from the toolbar, bulk sends from a CSV file, and delivery status for every message.
 
-**Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/kkocbflcbijpdgophmbopianlpbcfhbh).** This repository holds the source of the published extension.
+**Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/kkocbflcbijpdgophmbopianlpbcfhbh)**, where the extension is listed as *SpringEdge SMS*. This repository holds the source of the published extension.
 
 ![Quick send](store-assets/01-quick-send.png)
 
@@ -57,7 +57,7 @@ Load unpacked: `chrome://extensions`, turn on Developer mode, **Load unpacked**,
 ## Support
 
 - Email: [contact@springedge.com](mailto:contact@springedge.com)
-- Bugs and feature requests: [GitHub issues](https://github.com/spring-edge/springedge-sms-chrome-extension/issues)
+- Bugs and feature requests: [GitHub issues](https://github.com/spring-edge/springedge-chrome-extension/issues)
 - Security issues: see [SECURITY.md](SECURITY.md)
 
 ## License
