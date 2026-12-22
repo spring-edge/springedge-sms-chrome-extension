@@ -28,5 +28,9 @@ jobs:
         if: matrix.node == '22'
         run: |
           npm run build
-          unzip -l dist/springedge-sms-*.zip
+          for z in dist/springedge-sms-*.zip; do unzip -l "$z"; done
           test -f dist/springedge-sms/manifest.json
+          test -f dist/springedge-sms-firefox/manifest.json
+      - name: Lint the Firefox build (Mozilla's add-on validator, as run on addons.mozilla.org)
+        if: matrix.node == '22'
+        run: npx --yes web-ext@10.10.0 lint --source-dir dist/springedge-sms-firefox

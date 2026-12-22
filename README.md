@@ -44,7 +44,8 @@ extension/        manifest, popup, bulk send page (app.*), WhatsApp page (wa.*),
 shared/           code used by every page; shared/whatsapp/ is the bundled SpringEdge WhatsApp JavaScript library
 test/             node:test suites (templates, promotional window, CSV, bulk plan, WhatsApp against mock/server.mjs, store limits)
 mock/server.mjs   stand-in for the SpringEdge SMS and WhatsApp API; nothing is sent
-scripts/build.mjs builds dist/springedge-sms/ (load unpacked) and dist/springedge-sms-<version>.zip (store upload)
+scripts/build.mjs builds dist/springedge-sms/ (load unpacked) and dist/springedge-sms-<version>.zip (Chrome Web Store),
+                  plus dist/springedge-sms-firefox/ and dist/springedge-sms-firefox-<version>.zip (Firefox)
 ```
 
 ```sh
@@ -52,7 +53,13 @@ npm test          # Node 18 or newer
 npm run build     # needs the zip command
 ```
 
-Load unpacked: `chrome://extensions`, turn on Developer mode, **Load unpacked**, pick `dist/springedge-sms`. CI runs the tests on Node 18, 20, 22 and 24 and checks that the build is complete.
+Load unpacked: `chrome://extensions`, turn on Developer mode, **Load unpacked**, pick `dist/springedge-sms`. CI runs the tests on Node 18, 20, 22 and 24, checks that the build is complete and lints the Firefox build with Mozilla's validator.
+
+### Firefox
+
+The same code runs in Firefox 140 or newer (desktop). The build writes a Firefox manifest next to the Chrome one: the background runs as a module script instead of a service worker, and it adds the Gecko id `springedge-sms@springedge.com` and the data-collection declaration Firefox shows at install (the API key, phone numbers and message text, which go to SpringEdge only). The Chrome package is not changed by this.
+
+Try it: `about:debugging#/runtime/this-firefox` > **Load Temporary Add-on** > pick `dist/springedge-sms-firefox/manifest.json`. Check it with `npx web-ext lint --source-dir dist/springedge-sms-firefox`. The Firefox version is not on addons.mozilla.org yet.
 
 ## Support
 
